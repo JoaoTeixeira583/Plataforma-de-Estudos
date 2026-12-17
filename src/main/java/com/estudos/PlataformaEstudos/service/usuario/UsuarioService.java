@@ -1,10 +1,10 @@
-package com.estudos.PlataformaEstudos.service;
+package com.estudos.PlataformaEstudos.service.usuario;
 
-import com.estudos.PlataformaEstudos.database.model.Usuario;
-import com.estudos.PlataformaEstudos.database.repository.UsuarioRepository;
+import com.estudos.PlataformaEstudos.database.model.usuario.Usuario;
+import com.estudos.PlataformaEstudos.database.repository.usuario.UsuarioRepository;
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioRequestDto;
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioResponseDto;
-import com.estudos.PlataformaEstudos.exception.EmailJaCadastradoException;
+import com.estudos.PlataformaEstudos.exception.RegraNegocioException;
 import com.estudos.PlataformaEstudos.mapper.usuario.UsuarioMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -29,7 +29,7 @@ public class UsuarioService {
         usuarioRequestDto.setEmail(emailNormalizado);
 
         if(usuarioRepository.existsByEmail(emailNormalizado)){
-             throw new EmailJaCadastradoException("Email ja existente");
+             throw new RegraNegocioException("Email ja existente");
          }
 
         Usuario usuario = usuarioRepository.save(usuarioMapper.toEntity(usuarioRequestDto));

@@ -1,6 +1,6 @@
 package com.estudos.PlataformaEstudos.mapper.usuario;
 
-import com.estudos.PlataformaEstudos.database.model.Usuario;
+import com.estudos.PlataformaEstudos.database.model.usuario.Usuario;
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioRequestDto;
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioResponseDto;
 import org.springframework.stereotype.Component;

@@ -14,18 +14,6 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(EmailJaCadastradoException.class)
-    public ResponseEntity<ApiErrorResponse> handleEmailJaCadastrado(EmailJaCadastradoException ex, HttpServletRequest request){
-        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
-                .dataHorarioErro(LocalDateTime.now())
-                .status(409)
-                .erro("Conflict")
-                .mensagem(ex.getMessage())
-                .path(request.getRequestURI())
-                .build();
-
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiErrorResponse);
-    }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpServletRequest request){
@@ -45,5 +33,31 @@ public class GlobalExceptionHandler {
                 .build();
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(MateriaJaCadastradaException.class)
+    public ResponseEntity<ApiErrorResponse> handleMateriaJaCadastrada(MateriaJaCadastradaException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(409)
+                .erro("Conflict")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(RecursoNaoEncontradoException.class)
+    public ResponseEntity<ApiErrorResponse> handleRecursoNaoEncontrado( RecursoNaoEncontradoException ex,HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(404)
+                .erro("Recurso não encontrado")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(apiErrorResponse);
     }
 }

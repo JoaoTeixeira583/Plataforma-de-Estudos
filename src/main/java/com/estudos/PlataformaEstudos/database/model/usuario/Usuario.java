@@ -1,4 +1,4 @@
-package com.estudos.PlataformaEstudos.database.model;
+package com.estudos.PlataformaEstudos.database.model.usuario;
 
 import jakarta.persistence.*;
 import lombok.*;

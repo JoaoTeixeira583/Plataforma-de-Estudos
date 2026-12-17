@@ -2,7 +2,7 @@ package com.estudos.PlataformaEstudos.controller.usuario;
 
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioRequestDto;
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioResponseDto;
-import com.estudos.PlataformaEstudos.service.UsuarioService;
+import com.estudos.PlataformaEstudos.service.usuario.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
