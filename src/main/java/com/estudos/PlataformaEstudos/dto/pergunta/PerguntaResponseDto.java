@@ -15,6 +15,5 @@ public class PerguntaResponseDto {
     private String enunciado;
     private PerguntaNivel nivel;
     private PerguntaTipo tipo;
-    private String respostaEsperada;
     private Long anotacaoId;
 }

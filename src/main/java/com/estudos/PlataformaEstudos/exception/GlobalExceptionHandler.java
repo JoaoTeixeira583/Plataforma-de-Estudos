@@ -60,4 +60,17 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(apiErrorResponse);
     }
+
+    @ExceptionHandler(FalhaGeracaoPerguntasException.class)
+    public ResponseEntity<ApiErrorResponse> handleFalhaGeracaoPergunta(FalhaGeracaoPerguntasException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(502)
+                .erro("Bad Gateway")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(apiErrorResponse);
+    }
 }

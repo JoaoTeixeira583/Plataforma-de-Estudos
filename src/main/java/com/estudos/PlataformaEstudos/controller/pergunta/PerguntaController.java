@@ -1,7 +1,9 @@
 package com.estudos.PlataformaEstudos.controller.pergunta;
 
+import com.estudos.PlataformaEstudos.dto.pergunta.GerarPerguntasRequestDto;
 import com.estudos.PlataformaEstudos.dto.pergunta.PerguntaRequestDto;
 import com.estudos.PlataformaEstudos.dto.pergunta.PerguntaResponseDto;
+import com.estudos.PlataformaEstudos.dto.pergunta.PerguntasResponseDto;
 import com.estudos.PlataformaEstudos.service.pergunta.PerguntaService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -24,5 +26,12 @@ public class PerguntaController {
         PerguntaResponseDto pergunta = perguntaService.salvar(perguntaRequestDto);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(pergunta);
+    }
+
+    @PostMapping("/gerar")
+    public ResponseEntity<PerguntasResponseDto> gerarPerguntas(@RequestBody @Valid GerarPerguntasRequestDto pedido){
+        PerguntasResponseDto perguntas = perguntaService.gerarPerguntas(pedido);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(perguntas);
     }
 }
