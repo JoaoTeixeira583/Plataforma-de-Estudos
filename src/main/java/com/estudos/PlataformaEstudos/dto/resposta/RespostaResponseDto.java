@@ -16,7 +16,6 @@ public class RespostaResponseDto {
     private Integer nota;
     private String feedbackIa;
     private LocalDateTime respondidaEm;
-    private LocalDateTime revisarEm;
     private Long perguntaId;
 
 }

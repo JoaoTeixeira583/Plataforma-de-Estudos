@@ -37,8 +37,6 @@ public class Resposta {
     @Column(nullable = false)
     private LocalDateTime respondidaEm;
 
-    private LocalDateTime revisarEm;
-
     @ManyToOne(fetch = FetchType.LAZY,optional = false)
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;

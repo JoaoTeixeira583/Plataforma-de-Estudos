@@ -17,7 +17,6 @@ public class RespostaMapper {
                 .nota(resposta.getNota())
                 .feedbackIa(resposta.getFeedbackIa())
                 .respondidaEm(resposta.getRespondidaEm())
-                .revisarEm(resposta.getRevisarEm())
                 .perguntaId(resposta.getPergunta().getId())
                 .build();
     }

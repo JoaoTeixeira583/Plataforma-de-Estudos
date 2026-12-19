@@ -1,6 +1,8 @@
 package com.estudos.PlataformaEstudos.database.model.usuario;
 
+import com.estudos.PlataformaEstudos.enums.perfil.Perfil;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 @Entity
@@ -21,4 +23,9 @@ public class Usuario {
     private String email;
     @Column(nullable = false)
     private String senha;
+
+    @NotNull
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private Perfil perfil;
 }
