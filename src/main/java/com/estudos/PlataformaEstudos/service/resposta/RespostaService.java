@@ -28,19 +28,22 @@ public class RespostaService {
     private final RespostaMapper respostaMapper;
 
     public RespostaResponseDto responder(RespostaRequestDto pedido,
-                                         Usuario usuario
+                                         String email
                                          ){
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Usuário não encontrado"));
+
         // buscar pergunta
         Pergunta pergunta = perguntaRepository.findById(pedido.getPerguntaId())
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Pergunta não encontrada"));
 
-        // buscar usuário que respondeu
-        Usuario usuarioRespondeu = usuarioRepository.findById(usuario.getId())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
+        if(!pergunta.getAnotacao().getMateria().getUsuario().getId().equals(usuario.getId())){
+             throw new RecursoNaoEncontradoException("Pergunta não encontrada");
+        }
 
         CorrecaoRespostaDto correcao = correcaoRespostaIaService.corrigirResposta(pergunta.getEnunciado(),pergunta.getRespostaEsperada(),pedido.getConteudo());
 
-        Resposta resposta = respostaMapper.toEntity(pedido,pergunta,usuarioRespondeu);
+        Resposta resposta = respostaMapper.toEntity(pedido,pergunta,usuario);
 
         resposta.setNota(correcao.getNota());
         resposta.setFeedbackIa(correcao.getFeedback());

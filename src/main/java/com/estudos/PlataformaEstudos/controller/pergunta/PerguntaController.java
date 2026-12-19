@@ -9,10 +9,11 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/perguntas")
@@ -22,16 +23,23 @@ public class PerguntaController {
     private final PerguntaService perguntaService;
 
     @PostMapping
-    public ResponseEntity<PerguntaResponseDto> cadastrar(@RequestBody @Valid PerguntaRequestDto perguntaRequestDto){
-        PerguntaResponseDto pergunta = perguntaService.salvar(perguntaRequestDto);
+    public ResponseEntity<PerguntaResponseDto> cadastrar(@RequestBody @Valid PerguntaRequestDto perguntaRequestDto, @AuthenticationPrincipal UserDetails userDetails){
+        PerguntaResponseDto pergunta = perguntaService.salvar(perguntaRequestDto, userDetails.getUsername());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(pergunta);
     }
 
     @PostMapping("/gerar")
-    public ResponseEntity<PerguntasResponseDto> gerarPerguntas(@RequestBody @Valid GerarPerguntasRequestDto pedido){
-        PerguntasResponseDto perguntas = perguntaService.gerarPerguntas(pedido);
+    public ResponseEntity<PerguntasResponseDto> gerarPerguntas(@RequestBody @Valid GerarPerguntasRequestDto pedido,@AuthenticationPrincipal UserDetails userDetails){
+        PerguntasResponseDto perguntas = perguntaService.gerarPerguntas(pedido, userDetails.getUsername());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(perguntas);
+    }
+
+    @GetMapping("/materias/{materiaId}")
+    public ResponseEntity<List<PerguntaResponseDto>> listarPorMateria(@PathVariable Long materiaId,@AuthenticationPrincipal UserDetails userDetails){
+        List<PerguntaResponseDto> perguntas = perguntaService.listarPorMateria(materiaId, userDetails.getUsername());
+
+        return ResponseEntity.ok(perguntas);
     }
 }

@@ -12,6 +12,7 @@ import com.estudos.PlataformaEstudos.mapper.materia.MateriaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Locale;
 
 @Service
@@ -22,7 +23,7 @@ public class MateriaService {
     private final UsuarioRepository usuarioRepository;
     private final MateriaMapper materiaMapper;
 
-    public MateriaResponseDto salvar(MateriaRequestDto materiaRequestDto) {
+    public MateriaResponseDto salvar(MateriaRequestDto materiaRequestDto,String email) {
 
         String nomeNormalizado = materiaRequestDto.getNome()
                 .strip()
@@ -30,8 +31,8 @@ public class MateriaService {
 
         materiaRequestDto.setNome(nomeNormalizado);
 
-        Usuario usuario = usuarioRepository.findById(materiaRequestDto.getUsuarioId())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário autenticado não encontrado."));
 
         if(materiaRepository.existsByUsuarioIdAndNomeIgnoreCase(usuario.getId(),nomeNormalizado)){
             throw new MateriaJaCadastradaException("Este usuário já possui uma matéria com esse nome.");
@@ -39,5 +40,18 @@ public class MateriaService {
 
         Materia materia = materiaRepository.save(materiaMapper.toEntity(materiaRequestDto,usuario));
         return materiaMapper.toDto(materia);
+    }
+
+    public List<MateriaResponseDto> listarMinhasMaterias(String email){
+         Usuario usuario = usuarioRepository.findByEmail(email)
+                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário autenticado não encontrado."));
+
+         List<Materia> materias = materiaRepository.findByUsuarioId(usuario.getId());
+
+         List<MateriaResponseDto> materiasDto = materias.stream()
+                 .map(materia -> materiaMapper.toDto(materia))
+                 .toList();
+
+         return materiasDto;
     }
 }
