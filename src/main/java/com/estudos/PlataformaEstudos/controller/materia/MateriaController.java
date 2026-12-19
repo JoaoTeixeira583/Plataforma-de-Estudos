@@ -1,6 +1,7 @@
 package com.estudos.PlataformaEstudos.controller.materia;
 
 
+import com.estudos.PlataformaEstudos.dto.materia.DesempenhoMateriaResponseDto;
 import com.estudos.PlataformaEstudos.dto.materia.MateriaRequestDto;
 import com.estudos.PlataformaEstudos.dto.materia.MateriaResponseDto;
 import com.estudos.PlataformaEstudos.service.materia.MateriaService;
@@ -33,5 +34,12 @@ public class MateriaController {
         List<MateriaResponseDto> materias = materiaService.listarMinhasMaterias(userDetails.getUsername());
 
         return ResponseEntity.ok(materias);
+    }
+
+    @GetMapping("/{materiaId}/desempenho")
+    public ResponseEntity<DesempenhoMateriaResponseDto> consultarDesempenho(@PathVariable Long materiaId,@AuthenticationPrincipal UserDetails userDetails){
+        DesempenhoMateriaResponseDto desempenho = materiaService.consultarDesempenho(materiaId, userDetails.getUsername());
+
+        return ResponseEntity.ok(desempenho);
     }
 }

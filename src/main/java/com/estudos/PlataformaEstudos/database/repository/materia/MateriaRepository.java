@@ -11,4 +11,6 @@ public interface MateriaRepository extends JpaRepository<Materia, Long> {
     List<Materia> findByUsuarioId(Long usuarioId);
 
     boolean existsByUsuarioIdAndNomeIgnoreCase(Long usuarioId,String nome);
+
+    boolean existsByIdAndUsuarioId(Long materiaId,Long usuarioId);
 }

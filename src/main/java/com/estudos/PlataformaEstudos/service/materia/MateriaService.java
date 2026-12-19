@@ -1,9 +1,12 @@
 package com.estudos.PlataformaEstudos.service.materia;
 
 import com.estudos.PlataformaEstudos.database.model.materia.Materia;
+import com.estudos.PlataformaEstudos.database.model.resposta.Resposta;
 import com.estudos.PlataformaEstudos.database.model.usuario.Usuario;
 import com.estudos.PlataformaEstudos.database.repository.materia.MateriaRepository;
+import com.estudos.PlataformaEstudos.database.repository.respostas.RespostaRepository;
 import com.estudos.PlataformaEstudos.database.repository.usuario.UsuarioRepository;
+import com.estudos.PlataformaEstudos.dto.materia.DesempenhoMateriaResponseDto;
 import com.estudos.PlataformaEstudos.dto.materia.MateriaRequestDto;
 import com.estudos.PlataformaEstudos.dto.materia.MateriaResponseDto;
 import com.estudos.PlataformaEstudos.exception.MateriaJaCadastradaException;
@@ -22,6 +25,7 @@ public class MateriaService {
     private final MateriaRepository materiaRepository;
     private final UsuarioRepository usuarioRepository;
     private final MateriaMapper materiaMapper;
+    private final RespostaRepository respostaRepository;
 
     public MateriaResponseDto salvar(MateriaRequestDto materiaRequestDto,String email) {
 
@@ -53,5 +57,40 @@ public class MateriaService {
                  .toList();
 
          return materiasDto;
+    }
+
+    public DesempenhoMateriaResponseDto consultarDesempenho(Long materiaId,String email){
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Usuário não encontrado."));
+
+        if(!materiaRepository.existsByIdAndUsuarioId(materiaId, usuario.getId())){
+             throw new RecursoNaoEncontradoException("Matéria não encontrada.");
+        }
+
+        List<Resposta> respostas = respostaRepository.findByPergunta_Anotacao_Materia_IdAndPergunta_Anotacao_Materia_Usuario_Id(materiaId,usuario.getId());
+
+        // filtar as repostas com mais ou igual de 70
+        // e contar quants passaram para esse filtro
+        int acertos = (int) respostas.stream()
+                .filter(reposta -> reposta.getNota() >= 70)
+                .count();
+
+        var totalRespostas = respostas.size();
+        var erros = totalRespostas - acertos;
+        var mediaNotas = respostas.stream()
+                // pega a nota de cada resposta e cria um fluxo de numeros inteiros
+                .mapToInt(Resposta::getNota)
+                // calcula a média desses números
+                .average()
+                // quando não ha nota para calcular deixa 0.0
+                .orElse(0.0);
+
+        return DesempenhoMateriaResponseDto.builder()
+                .materiaId(materiaId)
+                .totalRespostas(totalRespostas)
+                .acertos(acertos)
+                .erros(erros)
+                .mediaNotas(mediaNotas)
+                .build();
     }
 }
