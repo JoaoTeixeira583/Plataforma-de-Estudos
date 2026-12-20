@@ -100,4 +100,17 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(apiErrorResponse);
     }
+
+    @ExceptionHandler(FalhaRespostaTutorException.class)
+    public ResponseEntity<ApiErrorResponse> handleFalhaRespostaTutor(FalhaRespostaTutorException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(502)
+                .erro("Bad Gateway")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(apiErrorResponse);
+    }
 }
