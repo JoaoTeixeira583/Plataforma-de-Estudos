@@ -1,6 +1,7 @@
 package com.estudos.PlataformaEstudos.database.model.materia;
 
 import com.estudos.PlataformaEstudos.database.model.anotacao.Anotacao;
+import com.estudos.PlataformaEstudos.database.model.categoria.Categoria;
 import com.estudos.PlataformaEstudos.database.model.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -32,4 +33,8 @@ public class Materia {
 
     @OneToMany(mappedBy = "materia")
     private List<Anotacao> anotacoes;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 }

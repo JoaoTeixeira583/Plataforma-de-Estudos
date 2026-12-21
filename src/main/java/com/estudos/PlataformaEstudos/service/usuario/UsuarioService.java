@@ -5,7 +5,7 @@ import com.estudos.PlataformaEstudos.database.repository.usuario.UsuarioReposito
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioRequestDto;
 import com.estudos.PlataformaEstudos.dto.usuario.UsuarioResponseDto;
 import com.estudos.PlataformaEstudos.enums.perfil.Perfil;
-import com.estudos.PlataformaEstudos.exception.RegraNegocioException;
+import com.estudos.PlataformaEstudos.exception.comum.RegraNegocioException;
 import com.estudos.PlataformaEstudos.mapper.usuario.UsuarioMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;

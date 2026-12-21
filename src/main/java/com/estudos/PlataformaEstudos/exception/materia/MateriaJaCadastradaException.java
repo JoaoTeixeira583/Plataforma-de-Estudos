@@ -1,4 +1,4 @@
-package com.estudos.PlataformaEstudos.exception;
+package com.estudos.PlataformaEstudos.exception.materia;
 
 
 public class MateriaJaCadastradaException extends RuntimeException {

@@ -42,4 +42,11 @@ public class PerguntaController {
 
         return ResponseEntity.ok(perguntas);
     }
+
+    @DeleteMapping("/{perguntaId}")
+    public ResponseEntity<Void> deletar(@PathVariable Long perguntaId,@AuthenticationPrincipal UserDetails userDetails) {
+        perguntaService.deletarPergunta(perguntaId, userDetails.getUsername());
+
+        return ResponseEntity.noContent().build();
+    }
 }

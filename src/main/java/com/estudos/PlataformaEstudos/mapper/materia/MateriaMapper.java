@@ -16,6 +16,7 @@ public class MateriaMapper {
                 .id(materia.getId())
                 .nome(materia.getNome())
                 .usuarioId(materia.getUsuario().getId())
+                .categoriaId(materia.getCategoria() != null ? materia.getCategoria().getId() : null)
                 .build();
     }
 

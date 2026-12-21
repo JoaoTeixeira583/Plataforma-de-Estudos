@@ -3,7 +3,7 @@ package com.estudos.PlataformaEstudos.service.pergunta;
 import com.estudos.PlataformaEstudos.database.model.anotacao.Anotacao;
 import com.estudos.PlataformaEstudos.dto.pergunta.GerarPerguntasRequestDto;
 import com.estudos.PlataformaEstudos.dto.pergunta.PerguntasGeradasDto;
-import com.estudos.PlataformaEstudos.exception.FalhaGeracaoPerguntasException;
+import com.estudos.PlataformaEstudos.exception.pergunta.FalhaGeracaoPerguntasException;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 

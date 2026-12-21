@@ -12,4 +12,5 @@ public class MateriaResponseDto {
     private long id;
     private String nome;
     private Long usuarioId;
+    private Long categoriaId;
 }

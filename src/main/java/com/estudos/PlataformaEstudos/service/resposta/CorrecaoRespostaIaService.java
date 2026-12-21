@@ -1,7 +1,7 @@
 package com.estudos.PlataformaEstudos.service.resposta;
 
 import com.estudos.PlataformaEstudos.dto.resposta.CorrecaoRespostaDto;
-import com.estudos.PlataformaEstudos.exception.FalhaCorrecaoRespostaException;
+import com.estudos.PlataformaEstudos.exception.resposta.FalhaCorrecaoRespostaException;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 

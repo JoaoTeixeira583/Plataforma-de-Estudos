@@ -1,4 +1,4 @@
-package com.estudos.PlataformaEstudos.exception;
+package com.estudos.PlataformaEstudos.exception.resposta;
 
 public class FalhaCorrecaoRespostaException extends RuntimeException{
     public FalhaCorrecaoRespostaException(String mensagem){

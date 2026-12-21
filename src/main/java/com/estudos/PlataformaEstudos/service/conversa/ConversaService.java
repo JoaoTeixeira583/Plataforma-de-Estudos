@@ -7,7 +7,7 @@ import com.estudos.PlataformaEstudos.database.repository.conversa.MensagemChatRe
 import com.estudos.PlataformaEstudos.database.repository.usuario.UsuarioRepository;
 import com.estudos.PlataformaEstudos.dto.conversa.ConversaRequestDto;
 import com.estudos.PlataformaEstudos.dto.conversa.ConversaResponseDto;
-import com.estudos.PlataformaEstudos.exception.RecursoNaoEncontradoException;
+import com.estudos.PlataformaEstudos.exception.comum.RecursoNaoEncontradoException;
 import com.estudos.PlataformaEstudos.mapper.conversa.ConversaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

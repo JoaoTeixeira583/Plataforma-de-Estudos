@@ -1,6 +1,16 @@
-package com.estudos.PlataformaEstudos.exception;
+package com.estudos.PlataformaEstudos.exception.handler;
 
 import com.estudos.PlataformaEstudos.dto.error.ApiErrorResponse;
+import com.estudos.PlataformaEstudos.exception.anotacao.AnotacaoEmUsoException;
+import com.estudos.PlataformaEstudos.exception.categoria.CategoriaEmUsoException;
+import com.estudos.PlataformaEstudos.exception.categoria.CategoriaJaCadastradaException;
+import com.estudos.PlataformaEstudos.exception.comum.RecursoNaoEncontradoException;
+import com.estudos.PlataformaEstudos.exception.conversa.FalhaRespostaTutorException;
+import com.estudos.PlataformaEstudos.exception.materia.MateriaEmUsoException;
+import com.estudos.PlataformaEstudos.exception.materia.MateriaJaCadastradaException;
+import com.estudos.PlataformaEstudos.exception.pergunta.FalhaGeracaoPerguntasException;
+import com.estudos.PlataformaEstudos.exception.pergunta.PerguntaEmUsoException;
+import com.estudos.PlataformaEstudos.exception.resposta.FalhaCorrecaoRespostaException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -112,5 +122,70 @@ public class GlobalExceptionHandler {
                 .build();
 
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(CategoriaJaCadastradaException.class)
+    public ResponseEntity<ApiErrorResponse> handleCategoriaJaCadastrada(CategoriaJaCadastradaException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(409)
+                .erro("Conflict")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(CategoriaEmUsoException.class)
+    public ResponseEntity<ApiErrorResponse> handleCategoriaEmUso(CategoriaEmUsoException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(409)
+                .erro("Conflict")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(MateriaEmUsoException.class)
+    public ResponseEntity<ApiErrorResponse> handleMateriaEmUso(MateriaEmUsoException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(409)
+                .erro("Conflict")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(AnotacaoEmUsoException.class)
+    public ResponseEntity<ApiErrorResponse> handleAnotacaoEmUso(AnotacaoEmUsoException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(409)
+                .erro("Conflict")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(PerguntaEmUsoException.class)
+    public ResponseEntity<ApiErrorResponse> handlePerguntaEmUso(PerguntaEmUsoException ex, HttpServletRequest request){
+        ApiErrorResponse apiErrorResponse = ApiErrorResponse.builder()
+                .dataHorarioErro(LocalDateTime.now())
+                .status(409)
+                .erro("Conflict")
+                .mensagem(ex.getMessage())
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiErrorResponse);
     }
 }

@@ -1,4 +1,4 @@
-package com.estudos.PlataformaEstudos.exception;
+package com.estudos.PlataformaEstudos.exception.conversa;
 
 public class FalhaRespostaTutorException extends RuntimeException{
     public FalhaRespostaTutorException(String mensagem){

@@ -1,4 +1,4 @@
-package com.estudos.PlataformaEstudos.exception;
+package com.estudos.PlataformaEstudos.exception.pergunta;
 
 public class FalhaGeracaoPerguntasException extends RuntimeException{
     public FalhaGeracaoPerguntasException(String mensagem){

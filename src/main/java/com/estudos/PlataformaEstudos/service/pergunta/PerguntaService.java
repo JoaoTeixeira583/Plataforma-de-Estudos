@@ -6,13 +6,16 @@ import com.estudos.PlataformaEstudos.database.model.pergunta.Pergunta;
 import com.estudos.PlataformaEstudos.database.model.usuario.Usuario;
 import com.estudos.PlataformaEstudos.database.repository.anotacao.AnotacaoRepository;
 import com.estudos.PlataformaEstudos.database.repository.pergunta.PerguntaRepository;
+import com.estudos.PlataformaEstudos.database.repository.respostas.RespostaRepository;
 import com.estudos.PlataformaEstudos.database.repository.usuario.UsuarioRepository;
 import com.estudos.PlataformaEstudos.dto.pergunta.*;
-import com.estudos.PlataformaEstudos.exception.FalhaGeracaoPerguntasException;
-import com.estudos.PlataformaEstudos.exception.RecursoNaoEncontradoException;
+import com.estudos.PlataformaEstudos.exception.comum.RecursoNaoEncontradoException;
+import com.estudos.PlataformaEstudos.exception.pergunta.FalhaGeracaoPerguntasException;
+import com.estudos.PlataformaEstudos.exception.pergunta.PerguntaEmUsoException;
 import com.estudos.PlataformaEstudos.mapper.pergunta.PerguntaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -25,6 +28,7 @@ public class PerguntaService {
     private final PerguntaMapper perguntaMapper;
     private final PerguntaIaService perguntaIaService;
     private final UsuarioRepository usuarioRepository;
+    private final RespostaRepository respostaRepository;
 
     public PerguntaResponseDto salvar(PerguntaRequestDto perguntaRequestDto,String email){
         Usuario usuario = usuarioRepository.findByEmail(email)
@@ -96,5 +100,19 @@ public class PerguntaService {
                 .toList();
 
         return perguntasDto;
+    }
+
+    @Transactional
+    public void deletarPergunta(Long perguntaId,String email){
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
+
+        Pergunta pergunta = perguntaRepository.findByIdAndAnotacaoMateriaUsuarioId(perguntaId, usuario.getId())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Pergunta não encontrada."));
+
+        if(respostaRepository.existsByPerguntaId(perguntaId)){
+            throw new PerguntaEmUsoException("Não é possível excluir uma pergunta que possui respostas.");
+        }
+        perguntaRepository.delete(pergunta);
     }
 }

@@ -10,7 +10,7 @@ import com.estudos.PlataformaEstudos.database.repository.usuario.UsuarioReposito
 import com.estudos.PlataformaEstudos.dto.resposta.CorrecaoRespostaDto;
 import com.estudos.PlataformaEstudos.dto.resposta.RespostaRequestDto;
 import com.estudos.PlataformaEstudos.dto.resposta.RespostaResponseDto;
-import com.estudos.PlataformaEstudos.exception.RecursoNaoEncontradoException;
+import com.estudos.PlataformaEstudos.exception.comum.RecursoNaoEncontradoException;
 import com.estudos.PlataformaEstudos.mapper.respostas.RespostaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
