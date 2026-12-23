@@ -29,8 +29,11 @@ public class AnotacaoService {
     private final UsuarioRepository usuarioRepository;
     private final PerguntaRepository perguntaRepository;
 
-    public AnotacaoResponseDto salvar(AnotacaoRequestDto anotacaoRequestDto){
-        Materia materia = materiaRepository.findById(anotacaoRequestDto.getMateriaId())
+    public AnotacaoResponseDto salvar(AnotacaoRequestDto anotacaoRequestDto,String email){
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado."));
+
+        Materia materia = materiaRepository.findByIdAndUsuarioId(anotacaoRequestDto.getMateriaId(), usuario.getId())
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Matéria não encontrada."));
 
         Anotacao anotacao = anotacaoRepository.save(anotacaoMapper.toEntity(anotacaoRequestDto,materia));

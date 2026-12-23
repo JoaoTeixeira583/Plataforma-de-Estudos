@@ -1,9 +1,6 @@
 package com.estudos.PlataformaEstudos.controller.pergunta;
 
-import com.estudos.PlataformaEstudos.dto.pergunta.GerarPerguntasRequestDto;
-import com.estudos.PlataformaEstudos.dto.pergunta.PerguntaRequestDto;
-import com.estudos.PlataformaEstudos.dto.pergunta.PerguntaResponseDto;
-import com.estudos.PlataformaEstudos.dto.pergunta.PerguntasResponseDto;
+import com.estudos.PlataformaEstudos.dto.pergunta.*;
 import com.estudos.PlataformaEstudos.service.pergunta.PerguntaService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -48,5 +45,12 @@ public class PerguntaController {
         perguntaService.deletarPergunta(perguntaId, userDetails.getUsername());
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{perguntaId}")
+    public ResponseEntity<PerguntaResponseDto> atualizar(@PathVariable Long perguntaId, @RequestBody @Valid AtualizarPerguntaRequestDto atualizarPerguntaRequestDto, @AuthenticationPrincipal UserDetails userDetails) {
+        PerguntaResponseDto perguntaAtualizada = perguntaService.atualizarPergunta(perguntaId, atualizarPerguntaRequestDto, userDetails.getUsername());
+
+        return ResponseEntity.ok(perguntaAtualizada);
     }
 }

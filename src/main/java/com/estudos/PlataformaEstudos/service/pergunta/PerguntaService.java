@@ -115,4 +115,25 @@ public class PerguntaService {
         }
         perguntaRepository.delete(pergunta);
     }
+
+    @Transactional
+    public PerguntaResponseDto atualizarPergunta(Long perguntaId, AtualizarPerguntaRequestDto atualizarPerguntaRequestDto, String email) {
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
+
+        Pergunta pergunta = perguntaRepository.findByIdAndAnotacaoMateriaUsuarioId(perguntaId, usuario.getId())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Pergunta não encontrada."));
+
+        if(respostaRepository.existsByPerguntaId(perguntaId)){
+            throw new PerguntaEmUsoException("Não é possível atualizar uma pergunta que possui respostas.");
+        }
+        pergunta.setEnunciado(atualizarPerguntaRequestDto.getEnunciado());
+        pergunta.setNivel(atualizarPerguntaRequestDto.getNivel());
+        pergunta.setTipo(atualizarPerguntaRequestDto.getTipo());
+        pergunta.setRespostaEsperada(atualizarPerguntaRequestDto.getRespostaEsperada());
+
+        Pergunta perguntaSalva = perguntaRepository.save(pergunta);
+
+        return perguntaMapper.toDto(perguntaSalva, perguntaSalva.getAnotacao());
+    }
 }

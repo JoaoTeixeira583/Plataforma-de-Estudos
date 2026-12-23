@@ -22,8 +22,8 @@ public class AnotacaoController {
     private final AnotacaoService anotacaoService;
 
     @PostMapping
-    public ResponseEntity<AnotacaoResponseDto> cadastrar(@RequestBody @Valid AnotacaoRequestDto anotacaoRequestDto){
-        AnotacaoResponseDto anotacao = anotacaoService.salvar(anotacaoRequestDto);
+    public ResponseEntity<AnotacaoResponseDto> cadastrar(@RequestBody @Valid AnotacaoRequestDto anotacaoRequestDto,@AuthenticationPrincipal UserDetails userDetails){
+        AnotacaoResponseDto anotacao = anotacaoService.salvar(anotacaoRequestDto, userDetails.getUsername());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(anotacao);
     }
